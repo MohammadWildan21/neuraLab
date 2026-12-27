@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* PRD Section 11 exact color tokens */
+  --color-lab-bg: #F8F8FC;
+  --color-lab-bg-dark: #0F1020;
+  --color-lab-surface: #FFFFFF;
+  --color-lab-surface-dark: #16182C;
+  --color-lab-surface-subtle: #F1F2F9;
+  --color-lab-surface-subtle-dark: #1D2038;
+  --color-lab-border: #E2E4F0;
+  --color-lab-border-dark: #2B2E4A;
+  --color-lab-text: #1B1C32;
+  --color-lab-text-dark: #ECEEF7;
+  --color-lab-muted: #525572;
+  --color-lab-muted-dark: #A6AAC6;
+  --color-lab-purple: #6D4AFF;
+  --color-lab-blue: #2F7BFF;
+  --color-lab-amber: #F59E42;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F8FC;
+    color: #1B1C32;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #0F1020;
+    color: #ECEEF7;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Optical weight compensation for dark mode */
+  html.dark body {
+    letter-spacing: 0.005em;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid #6D4AFF;
+    outline-offset: 2px;
+  }
+}
+
+/* Primary gradient strictly reserved for primary buttons, progress indicators, and data visuals */
+.bg-lab-gradient {
+  background-image: linear-gradient(135deg, #6D4AFF 0%, #2F7BFF 100%);
+}
+
+.text-lab-gradient {
+  background-image: linear-gradient(135deg, #6D4AFF 0%, #2F7BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* KaTeX dark mode contrast and horizontal safety on 360px screens */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  margin: 0.75rem 0 !important;
+}
+
+html.dark .katex {
+  color: #ECEEF7;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

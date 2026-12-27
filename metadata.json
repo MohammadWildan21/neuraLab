@@ -1,0 +1,6 @@
+{
+  "name": "NeuraLab — Belajar Machine Learning & Deep Learning",
+  "description": "Web belajar Machine Learning dan Deep Learning berbahasa Indonesia dengan intuisi, rumus KaTeX, simulasi interaktif, kode Python (Pyodide), dan lab evaluasi train/validation/test.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

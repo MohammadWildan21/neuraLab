@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuraLab — Belajar Machine Learning &amp; Deep Learning</title>
+    <meta
+      name="description"
+      content="Web belajar Machine Learning dan Deep Learning berbahasa Indonesia: intuisi, rumus KaTeX, simulasi interaktif dengan seed tetap, kode Python di browser (Pyodide), dan lab evaluasi train/validation/test."
+    />
+    <meta property="og:title" content="NeuraLab — Belajar Machine Learning &amp; Deep Learning" />
+    <meta
+      property="og:description"
+      content="Baca, hitung, lihat, dan jalankan Machine Learning serta Deep Learning di satu tempat tanpa instalasi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('neuralab_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-lab-bg text-lab-text dark:bg-lab-bg-dark dark:text-lab-text-dark antialiased selection:bg-[#6D4AFF]/20 selection:text-[#1B1C32] dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
